@@ -29,7 +29,7 @@ class InputTextAreaSpec extends SpecBase {
 
   val id = "testId"
 
-  val testForm = Form(
+  val testForm: Form[Boolean] = Form(
     "value" -> boolean
   )
 

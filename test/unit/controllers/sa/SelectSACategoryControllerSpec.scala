@@ -65,12 +65,14 @@ class SelectSACategoryControllerSpec extends ControllerSpecBase with MockitoSuga
   def viewAsString(form: Form[_] = form, radioOptions: Set[RadioOption] = radioButtonOptions, origin: String): String =
     new selectSACategory(
       formWithCSRF, mainTemplate
-    )(frontendAppConfig, form, routes.SelectSACategoryController.onSubmitHasUTR(origin), origin, radioOptions)(Some(serviceNavigationInfo))(fakeRequest, messages).toString
+    )(frontendAppConfig, form, routes.SelectSACategoryController.onSubmitHasUTR(origin), origin,
+      radioOptions)(Some(serviceNavigationInfo))(fakeRequest, messages).toString
 
   def viewAsStringNoUTR(form: Form[_] = form, radioOptions: Set[RadioOption] = radioButtonOptions, origin: String): String =
     new selectSACategory(
       formWithCSRF, mainTemplate
-    )(frontendAppConfig, form, routes.SelectSACategoryController.onSubmitNoUTR(), origin, radioOptions)(Some(serviceNavigationInfo))(fakeRequest, messages).toString
+    )(frontendAppConfig, form, routes.SelectSACategoryController.onSubmitNoUTR(), origin,
+      radioOptions)(Some(serviceNavigationInfo))(fakeRequest, messages).toString
 
   "SelectSACategory Controller" must {
 

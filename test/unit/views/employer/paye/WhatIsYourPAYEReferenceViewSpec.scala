@@ -19,7 +19,7 @@ package views.employer.paye
 import forms.employer.paye.WhatIsYourPAYEReferenceFormProvider
 import models.employer.paye.PAYEReference
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.paye.whatIsYourPAYEReference
 

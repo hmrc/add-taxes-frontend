@@ -54,7 +54,7 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
 
       "return redirect to are you self employed page when no record is found and an individual" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
 
         override implicit val request: ServiceInfoRequest[AnyContent] = test(Individual)
@@ -65,12 +65,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/self-employed")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect to select taxes page when NoSaUtr is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(Some(SAUTR("")))
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoSaUtr))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Sa, DoYouHaveSAUTR.No, btaOrigin)
@@ -79,12 +79,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result).get must include("portal/business-registration/select-taxes")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect to known facts page when no Record is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(Some(SAUTR("1234567800")))
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Sa, DoYouHaveSAUTR.Yes, btaOrigin)
@@ -93,12 +93,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/known-facts?origin=bta-sa")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect to wrong credentials page when credId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(Some(SAUTR("1234567800")))
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(CredIdFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Sa, DoYouHaveSAUTR.Yes, btaOrigin)
@@ -107,12 +107,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result).get must include("business-account/wrong-credentials")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect to group error page when groupId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(Some(SAUTR("1234567800")))
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(GroupIdFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Sa, DoYouHaveSAUTR.Yes, btaOrigin)
@@ -121,7 +121,7 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/group-error")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
     }
 
@@ -129,7 +129,7 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
 
       "return redirect to wrong credential page when credId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(CredIdFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Partnership, DoYouHaveSAUTR.Yes, btaOrigin)
@@ -138,12 +138,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result).get must include("business-account/wrong-credentials")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect to group error page when groupId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(GroupIdFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Partnership, DoYouHaveSAUTR.No, btaOrigin)
@@ -152,12 +152,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/group-error")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect Do you want to add a partner page when NoRecord is found and an Organisation" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Partnership, DoYouHaveSAUTR.No, btaOrigin)
@@ -166,12 +166,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/partnership")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect setup a new account page when NoRecord is found and an Individual" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
 
         override implicit val request: ServiceInfoRequest[AnyContent] = test(Individual)
@@ -182,7 +182,7 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/partnership/new-account")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
     }
@@ -191,7 +191,7 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
 
       "return redirect to wrong credential page when credId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(CredIdFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Trust, DoYouHaveSAUTR.Yes, btaOrigin)
@@ -200,12 +200,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result).get must include("business-account/wrong-credentials")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect to group error page when groupId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(),  any()))
           .thenReturn(Future.successful(GroupIdFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Trust, DoYouHaveSAUTR.No, btaOrigin)
@@ -214,12 +214,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/group-error")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect Do you want to add a partner page when NoRecord is found and an Organisation" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(),  any()))
           .thenReturn(Future.successful(NoRecordFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Trust, DoYouHaveSAUTR.No, btaOrigin)
@@ -228,12 +228,12 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/trust")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
       "return redirect setup a new account page when NoRecord is found and an Individual" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
 
         override implicit val request: ServiceInfoRequest[AnyContent] = test(Individual)
@@ -244,7 +244,7 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
         redirectLocation(result) mustBe Some("/business-account/add-tax/self-assessment/trust/new-account")
 
         verify(mockDataCacheConnector, times(1)).getEntry[SAUTR](any(), any())(any())
-        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())
+        verify(mockKnownFactsService, times(1)).enrolmentCheck(any(), any(), any(), any(), any())(any(), any())
       }
 
     }
@@ -254,7 +254,7 @@ class SelectSaCategoryServiceITSASpec extends ControllerSpecBase with MockitoSug
       "redirect user to Mtd It enrolment page" in new Setup {
 
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any())).thenReturn(Future.successful(NoSaUtr))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(),  any())).thenReturn(Future.successful(NoSaUtr))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.MtdIT, DoYouHaveSAUTR.Yes, btaOrigin)
         val expectedURL = s"${frontendAppConfig.mtdItUrl}?origin=BTA"

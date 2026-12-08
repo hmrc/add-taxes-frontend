@@ -19,7 +19,7 @@ package views.other.gambling
 import forms.other.gambling.gbd.AreYouRegisteredGTSFormProvider
 import models.other.gambling.gbd.AreYouRegisteredGTS
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import viewmodels.ViewAction
 import views.behaviours.ViewBehaviours
 import views.html.other.gambling.areYouRegisteredGTS

@@ -42,12 +42,11 @@ class KnownFactsService @Inject() (saService: SaService,
                                    auditService: AuditService,
                                    errorHandler: ErrorHandler,
                                    citizensDetailsConnector: CitizensDetailsConnector,
-                                   implicit val appConfig: FrontendAppConfig)
+                                   implicit val appConfig: FrontendAppConfig)(implicit ec: ExecutionContext)
     extends LoggingUtil {
 
   def knownFactsLocation(knownFacts: KnownFacts, origin: String)(implicit
       request: ServiceInfoRequest[AnyContent],
-      ec: ExecutionContext,
       hc: HeaderCarrier): Future[Result] = {
     val utr = dataCacheConnector.getEntry[SAUTR](request.request.credId, EnterSAUTRId.toString)
     val queryKnownFactsResult: Future[KnownFactsReturn] = utr.flatMap { maybeSAUTR =>
@@ -76,7 +75,6 @@ class KnownFactsService @Inject() (saService: SaService,
 
   def enrolmentCheck(credId: String, saUTR: SAUTR, groupId: String, saEnrolment: Option[String], doYouHaveSaUtr: DoYouHaveSAUTR)(implicit
       request: ServiceInfoRequest[AnyContent],
-      ec: ExecutionContext,
       hc: HeaderCarrier): Future[EnrolmentCheckResult] = {
 
     val enrolmentCheck: Future[EnrolmentCheckResult] =
@@ -96,7 +94,6 @@ class KnownFactsService @Inject() (saService: SaService,
 
   def checkCIDNinoComparison(origin: String, utr: String, knownFactsNino: String)(implicit
       hc: HeaderCarrier,
-      ec: ExecutionContext,
       request: ServiceInfoRequest[AnyContent]): Future[Result] = {
     val accountNino: String = request.request.nino.getOrElse("").toLowerCase
 
@@ -112,16 +109,16 @@ class KnownFactsService @Inject() (saService: SaService,
             }
           case None =>
             warnLog("[KnownFactsService][checkCIDNinoComparison] Error Retrieving CID details. Empty data received from Citizens service")
-            Future.successful(InternalServerError(errorHandler.internalServerErrorTemplate))
+            errorHandler.internalServerErrorTemplate.map(InternalServerError(_))
         }
-        .recover {
+        .recoverWith {
           case nfe: NotFoundException =>
             warnLog(s"[KnownFactsService][checkCIDNinoComparison] ${nfe.getMessage}")
-            Redirect(saRoutes.TryPinInPostController.onPageLoad(status = Some("LockedOut"), origin))
+            Future.successful(Redirect(saRoutes.TryPinInPostController.onPageLoad(status = Some("LockedOut"), origin)))
 
           case e: Exception =>
             errorLog(s"[KnownFactsService][checkCIDNinoComparison] Error Retrieving CID details ${e.getMessage}")
-            InternalServerError(errorHandler.internalServerErrorTemplate)
+            errorHandler.internalServerErrorTemplate.map(InternalServerError(_))
         }
     } else {
       warnLog(s"[KnownFactsService][checkCIDNinoComparison] Account authorization NINO and knownFactsNINO are not the same")
@@ -132,7 +129,6 @@ class KnownFactsService @Inject() (saService: SaService,
 
   def checkVrnMatchesPreviousAttempts(newSubmittedVrn: String)(implicit
       request: ServiceInfoRequest[AnyContent],
-      ec: ExecutionContext,
       hc: HeaderCarrier): Future[Either[Result, String]] = {
     val logPrefix = "[KnownFactsService][checkVrnMatchesPreviousAttempts]"
     val sessionId = hc.sessionId.getOrElse(throw new IllegalStateException("SessionId missing from HeaderCarrier")).value
@@ -169,6 +165,7 @@ class KnownFactsService @Inject() (saService: SaService,
 
   private def saveVRN(sessionId: String, vrn: String): Future[CacheMap] =
     dataCacheConnector.save[String](sessionId, "vrn", vrn)
+
   private def retrieveVRN(sessionId: String): Future[Option[String]] =
     dataCacheConnector.getEntry[String](sessionId, "vrn")
 

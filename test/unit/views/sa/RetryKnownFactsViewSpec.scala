@@ -9,7 +9,7 @@ class RetryKnownFactsViewSpec extends ViewBehaviours {
   val ninoBoolean: Boolean = true
   val btaOrigin: String = "bta-sa"
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new retryKnownFacts(formWithCSRF, mainTemplate)(frontendAppConfig, origin, ninoBoolean)(serviceInfoContent)(fakeRequest, messages)
 
 

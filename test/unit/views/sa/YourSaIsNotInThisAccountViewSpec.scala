@@ -33,7 +33,7 @@ class YourSaIsNotInThisAccountViewSpec extends ViewBehaviours {
   val form = new YourSaIsNotInThisAccountFormProvider()()
 
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new yourSaIsNotInThisAccount(formWithCSRF, mainTemplate)(frontendAppConfig, form, origin)(serviceInfoContent)(fakeRequest, messages)
 
   def createViewUsingForm: (Form[_], String) => HtmlFormat.Appendable = (form: Form[_], origin: String) =>

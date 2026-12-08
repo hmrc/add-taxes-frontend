@@ -33,7 +33,7 @@ class SelectSACategoryViewSpec extends ViewBehaviours {
   val form = new SelectSACategoryFormProvider()()
   val btaOrigin: String = "bta-sa"
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new selectSACategory(
       formWithCSRF, mainTemplate
     )(frontendAppConfig, form, onSubmit, origin, SelectSACategory.options)(serviceInfoContent)(fakeRequest, messages)

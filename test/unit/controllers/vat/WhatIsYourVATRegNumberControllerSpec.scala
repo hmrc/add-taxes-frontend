@@ -131,7 +131,7 @@ class WhatIsYourVATRegNumberControllerSpec extends ControllerSpecBase with Mocki
 
       "follow the error redirect returned from the service" when {
         "call to checkVrnMatchesPreviousAttempts fails and returns a redirect in a Left" in {
-          when(mockKnownFactsService.checkVrnMatchesPreviousAttempts(any())(any(), any(), any()))
+          when(mockKnownFactsService.checkVrnMatchesPreviousAttempts(any())(any(), any()))
             .thenReturn(Future.successful(Left(Redirect("/redirect-call"))))
 
           val postRequest =
@@ -140,12 +140,12 @@ class WhatIsYourVATRegNumberControllerSpec extends ControllerSpecBase with Mocki
 
           status(result) mustBe SEE_OTHER
           redirectLocation(result) mustBe Some("/redirect-call")
-          verify(mockKnownFactsService, times(1)).checkVrnMatchesPreviousAttempts(any())(any(), any(), any())
+          verify(mockKnownFactsService, times(1)).checkVrnMatchesPreviousAttempts(any())(any(), any())
         }
       }
 
       "redirect to the next page when valid data is submitted and mandation status is 200" in {
-        when(mockKnownFactsService.checkVrnMatchesPreviousAttempts(any())(any(), any(), any()))
+        when(mockKnownFactsService.checkVrnMatchesPreviousAttempts(any())(any(), any()))
           .thenReturn(Future.successful(Right(testVrn)))
 
         val claimSubscriptionPage = frontendAppConfig.vatSignUpClaimSubscriptionUrl(testVrn)

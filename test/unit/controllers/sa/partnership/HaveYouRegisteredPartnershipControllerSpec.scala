@@ -22,7 +22,7 @@ import models.sa.partnership.HaveYouRegisteredPartnership
 import play.api.data.Form
 import play.api.mvc.Call
 import play.api.test.Helpers._
-
+import play.twirl.api.HtmlFormat
 import utils.FakeNavigator
 import views.html.sa.partnership.haveYouRegisteredPartnership
 
@@ -36,7 +36,7 @@ class HaveYouRegisteredPartnershipControllerSpec extends ControllerSpecBase {
   val view: haveYouRegisteredPartnership = injector.instanceOf[haveYouRegisteredPartnership]
 
   def applyView(form: Form[HaveYouRegisteredPartnership] = form,
-                saBoolean: Boolean = false) =
+                saBoolean: Boolean = false): HtmlFormat.Appendable =
     view.apply(frontendAppConfig, saBoolean, form)(Some(serviceNavigationInfo))(fakeRequest, messages)
 
   val saBoolean: Boolean = false

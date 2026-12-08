@@ -27,8 +27,8 @@ class SessionRepositoryISpec extends PlaySpec with BeforeAndAfterEach with Guice
 
   def testCacheMap: CacheMap = CacheMap("testId", Map("a" -> testValue))
 
-  val mongoComponent = app.injector.instanceOf[MongoComponent]
-  val config = app.injector.instanceOf[Configuration]
+  val mongoComponent: MongoComponent = app.injector.instanceOf[MongoComponent]
+  val config: Configuration = app.injector.instanceOf[Configuration]
   implicit val ec: ExecutionContext = app.injector.instanceOf[ExecutionContext]
 
   lazy val testDataRepo = new SessionRepository(config, mongoComponent)

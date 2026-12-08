@@ -34,7 +34,7 @@ class ConditionalInputRadioSpec extends SpecBase {
 
   val testRadios: Seq[RadioOption] =
   Seq(RadioOption("conditionalInputRadio1", "Yes"), RadioOption("conditionalInputRadio2", "No"))
-  val testForm = Form(
+  val testForm: Form[Boolean] = Form(
     "value" -> boolean
   )
   implicit val messagesImpl: Messages = messages

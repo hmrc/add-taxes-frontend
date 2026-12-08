@@ -91,7 +91,7 @@ class KnownFactsControllerSpec extends ControllerSpecBase with MockitoSugar with
     }
 
     "redirect to Try Pin and Post when that redirect is returned from service" in {
-      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any(), any()))
+      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any()))
         .thenReturn(Future.successful(Redirect(saRoutes.RetryKnownFactsController.onPageLoad(btaOrigin))))
       val postRequest = fakeRequest.withFormUrlEncodedBody(("nino", "AA000000A")).withMethod("POST")
       val result = controller().onSubmit(btaOrigin)(postRequest)
@@ -101,7 +101,7 @@ class KnownFactsControllerSpec extends ControllerSpecBase with MockitoSugar with
     }
 
     "redirect to successful enrolment page when query known facts returns true on nino" in {
-      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any(), any()))
+      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any()))
         .thenReturn(Future.successful(Redirect(saRoutes.EnrolmentSuccessController.onPageLoad(btaOrigin))))
 
       val postRequest = fakeRequest.withFormUrlEncodedBody(("nino", "AA000000A")).withMethod("POST")

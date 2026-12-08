@@ -19,7 +19,7 @@ package views.other.gambling.pbd
 import forms.other.gambling.pbd.DoYouHavePBDRegistrationFormProvider
 import models.other.gambling.pbd.DoYouHavePBDRegistration
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.other.gambling.pbd.doYouHavePBDRegistration
 
