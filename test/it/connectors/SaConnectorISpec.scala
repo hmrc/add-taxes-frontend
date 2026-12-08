@@ -7,7 +7,6 @@ import org.scalatestplus.play.PlaySpec
 import play.api.mvc.AnyContent
 import play.api.test.FakeRequest
 import play.api.test.Helpers.{await, _}
-import play.twirl.api.HtmlFormat
 import support.AddTaxesIntegrationTest
 import support.stubs.StubSaConnector
 import uk.gov.hmrc.auth.core.AffinityGroup.Individual

@@ -37,7 +37,7 @@ class InputRadioSpec extends SpecBase {
   val testRadios: Seq[RadioOption] =
     Seq(RadioOption("option-true", "true", ""), RadioOption("option-false", "false", ""))
 
-  val testForm = Form(
+  val testForm: Form[Boolean] = Form(
     "value" -> boolean
   )
 

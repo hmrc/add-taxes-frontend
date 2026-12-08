@@ -19,7 +19,7 @@ package views.employer.cis
 import forms.employer.cis.IsYourBusinessInUKFormProvider
 import models.employer.cis.IsYourBusinessInUK
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.cis.isYourBusinessInUK
 

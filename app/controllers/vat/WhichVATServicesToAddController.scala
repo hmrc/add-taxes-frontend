@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -60,13 +60,12 @@ class WhichVATServicesToAddController @Inject()(mcc: MessagesControllerComponent
           false
         }
       ).filterNot(x =>
-      if (enrolments.getEnrolment("HMRC-OSS-ORG").isDefined) {
-        x.value == WhichVATServicesToAdd.VATOSS.toString
-      } else {
-        false
-      }
-    )
-
+        if (enrolments.getEnrolment("HMRC-OSS-ORG").isDefined) {
+          x.value == WhichVATServicesToAdd.VATOSS.toString
+        } else {
+          false
+        }
+      )
   }
 
   def onPageLoad(): Action[AnyContent] = (authenticate andThen serviceInfoData) { implicit request =>
@@ -79,24 +78,25 @@ class WhichVATServicesToAddController @Inject()(mcc: MessagesControllerComponent
         formWithErrors => Future.successful(BadRequest(whichVATServicesToAdd(appConfig, formWithErrors, radioOptions)(Some(request.serviceInfoContent)))),
         value =>
           value match {
-            case _ if(value == WhichVATServicesToAdd.VATIOSS || value == WhichVATServicesToAdd.VATOSS) =>
-              for (
+            case _ if value == WhichVATServicesToAdd.VATIOSS || value == WhichVATServicesToAdd.VATOSS =>
+              val url: Future[Option[String]] = for (
                 redirectString <- vatOneStopConnector.vatOneStopRegistrationJourneyLink(value, request.lang.language)
               ) yield {
-                redirectString.redirectUrl match {
+                redirectString.redirectUrl
+              }
+              url.flatMap {
                   case Some(url) =>
                     infoLog(s"[WhichVATServicesToAddController][onSubmit] redirecting user to $url")
-                    Redirect(navigator.nextPage(WhichVATServicesToAddId,
+                    Future.successful(Redirect(navigator.nextPage(WhichVATServicesToAddId,
                       (value,
                         request.request.affinityGroup,
                         request.request.enrolments,
-                        url)
+                        url))
                     ))
                   case _ =>
                     warnLog("[WhichVATServicesToAddController][onSubmit] No URL passed from Vat One Stop Call")
-                    InternalServerError(errorHandler.internalServerErrorTemplate)
+                    errorHandler.internalServerErrorTemplate.map(InternalServerError(_))
                 }
-              }
             case _ => Future.successful(Redirect(navigator.nextPage(WhichVATServicesToAddId, (value, request.request.affinityGroup, request.request.enrolments, ""))))
           }
       )

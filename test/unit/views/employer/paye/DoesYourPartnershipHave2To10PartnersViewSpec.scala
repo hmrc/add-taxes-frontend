@@ -19,7 +19,7 @@ package views.employer.paye
 import forms.employer.paye.DoesYourPartnershipHave2To10PartnersFormProvider
 import models.employer.paye.DoesYourPartnershipHave2To10Partners
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.paye.doesYourPartnershipHave2To10Partners
 

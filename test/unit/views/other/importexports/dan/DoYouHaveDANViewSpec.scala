@@ -19,7 +19,7 @@ package views.other.importexports.dan
 import forms.other.importexports.dan.DoYouHaveDANFormProvider
 import models.other.importexports.dan.DoYouHaveDAN
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.other.importexports.dan.doYouHaveDAN
 

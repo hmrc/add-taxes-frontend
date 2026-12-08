@@ -101,7 +101,7 @@ class PostCodeControllerSpec extends ControllerSpecBase with MockitoSugar with F
     }
 
     "redirect to Try Pin and Post when that redirect is returned from service" in {
-      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any(), any()))
+      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any()))
         .thenReturn(Future.successful(Redirect(saRoutes.RetryKnownFactsController.onPageLoad(btaOrigin))))
       val postRequest = fakeRequest.withFormUrlEncodedBody(("postcode", "AA1 1AA")).withMethod("POST")
       val result = controller().onSubmit(btaOrigin)(postRequest)
@@ -111,7 +111,7 @@ class PostCodeControllerSpec extends ControllerSpecBase with MockitoSugar with F
     }
 
     "redirect to successful enrolment page when query known facts returns true on postcode" in {
-      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any(), any()))
+      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any()))
         .thenReturn(Future.successful(Redirect(saRoutes.EnrolmentSuccessController.onPageLoad(btaOrigin))))
 
       val postRequest = fakeRequest.withFormUrlEncodedBody(("postcode", "AA1 1AA")).withMethod("POST")
@@ -122,7 +122,7 @@ class PostCodeControllerSpec extends ControllerSpecBase with MockitoSugar with F
     }
 
     "redirect to successful enrolment page when query known facts returns true on isAbroad" in {
-      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any(), any()))
+      when(mockKnownFactsService.knownFactsLocation(any(), any())(any(), any()))
         .thenReturn(Future.successful(Redirect(saRoutes.EnrolmentSuccessController.onPageLoad(btaOrigin))))
 
       val postRequest = fakeRequest.withFormUrlEncodedBody(("isAbroad", "Y")).withMethod("POST")

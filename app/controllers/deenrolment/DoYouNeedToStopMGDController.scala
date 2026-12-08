@@ -33,6 +33,8 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import utils.{Enrolments, Enumerable, LoggingUtil, Navigator}
 import views.html.deenrolment.doYouNeedToStopMGD
 
+import scala.concurrent.{ExecutionContext, Future}
+
 class DoYouNeedToStopMGDController @Inject()(appConfig: FrontendAppConfig,
                                              mcc: MessagesControllerComponents,
                                              navigator: Navigator[Either[String, Call]],
@@ -40,7 +42,7 @@ class DoYouNeedToStopMGDController @Inject()(appConfig: FrontendAppConfig,
                                              serviceInfoData: ServiceInfoAction,
                                              formProvider: DoYouNeedToStopMGDFormProvider,
                                              errorHandler: ErrorHandler,
-                                             doYouNeedToStopMGD: doYouNeedToStopMGD)
+                                             doYouNeedToStopMGD: doYouNeedToStopMGD)(implicit ec: ExecutionContext)
   extends FrontendController(mcc) with I18nSupport with Enumerable.Implicits with LoggingUtil {
 
   val form: Form[DoYouNeedToStopMGD] = formProvider()
@@ -49,18 +51,18 @@ class DoYouNeedToStopMGDController @Inject()(appConfig: FrontendAppConfig,
     Ok(doYouNeedToStopMGD(appConfig, form)(Some(request.serviceInfoContent)))
   }
 
-  def onSubmit(): Action[AnyContent] = (authenticate andThen serviceInfoData) { implicit request =>
+  def onSubmit(): Action[AnyContent] = (authenticate andThen serviceInfoData).async { implicit request =>
     form.bindFromRequest()
       .fold(
-        formWithErrors => BadRequest(doYouNeedToStopMGD(appConfig, formWithErrors)(Some(request.serviceInfoContent))),
+        formWithErrors => Future.successful(BadRequest(doYouNeedToStopMGD(appConfig, formWithErrors)(Some(request.serviceInfoContent)))),
         value => {
           val nextPage = navigator.nextPage(DoYouNeedToStopMGDId, (value, mgdEnrolment))
 
           nextPage match {
-            case Right(c) => Redirect(c)
+            case Right(c) => Future.successful(Redirect(c))
             case Left(s) =>
               warnLog(s"cannot navigate to the next page: $s")
-              InternalServerError(errorHandler.internalServerErrorTemplate)
+              errorHandler.internalServerErrorTemplate.map(InternalServerError(_))
           }
         }
       )

@@ -19,7 +19,7 @@ package views.employer.pension
 import forms.employer.pension.DoYouHavePractitionerIDFormProvider
 import models.employer.pension.DoYouHavePractitionerID
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.pension.doYouHavePractitionerID
 

@@ -16,7 +16,7 @@
 
 package views.ct
 
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.ct.individual_add_corporation_tax
 

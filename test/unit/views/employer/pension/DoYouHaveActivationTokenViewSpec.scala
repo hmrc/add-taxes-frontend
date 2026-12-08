@@ -19,7 +19,7 @@ package views.employer.pension
 import forms.employer.pension.DoYouHaveActivationTokenFormProvider
 import models.employer.pension.DoYouHaveActivationToken
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.pension.doYouHaveActivationToken
 

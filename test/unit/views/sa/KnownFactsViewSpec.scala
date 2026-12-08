@@ -34,7 +34,7 @@ class KnownFactsViewSpec extends ViewBehaviours {
   val form: Form[KnownFactsNino] = formProvider()
 
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new knownFacts(formWithCSRF, mainTemplate)(frontendAppConfig, form, origin, false)(serviceInfoContent)(fakeRequest, messages)
 
   def createViewUsingForm: (Form[KnownFactsNino], String) => HtmlFormat.Appendable = (form: Form[KnownFactsNino], origin: String) =>
