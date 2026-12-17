@@ -93,3 +93,4 @@ lazy val microservice = Project(appName, file("."))
     uglify / includeFilter := GlobFilter("addtaxesfrontend-*.js")
   )
   .settings(majorVersion := 0)
+
