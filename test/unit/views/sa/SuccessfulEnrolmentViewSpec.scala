@@ -9,7 +9,7 @@ class SuccessfulEnrolmentViewSpec extends ViewBehaviours {
   val btaOrigin: String = "bta-sa"
   val ptaOrigin: String = "pta-sa"
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new successfulEnrolment(mainTemplate)(frontendAppConfig, origin)(serviceInfoContent)(fakeRequest, messages)
 
   "successfulEnrolment view" when {

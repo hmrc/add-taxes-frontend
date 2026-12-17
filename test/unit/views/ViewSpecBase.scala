@@ -53,7 +53,7 @@ trait ViewSpecBase extends SpecBase {
   def assertRenderedById(doc: Document, id: String): Assertion =
     assert(doc.getElementById(id) != null, "\n\nElement " + id + " was not rendered on the page.\n")
 
-  def assertRenderedByClass(doc: Document, id: String) = {
+  def assertRenderedByClass(doc: Document, id: String): Assertion = {
     assert(
       doc.getElementsByClass(id) != null,
       "\n\nElement " + id + " was not rendered on the page.\n"

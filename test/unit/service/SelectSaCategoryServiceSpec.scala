@@ -50,7 +50,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
     "Category SA is Selected" must {
       "return redirect to are you self employed page when no record is found and an individual" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
         override implicit val request: ServiceInfoRequest[AnyContent] = test(Individual)
 
@@ -63,7 +63,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect to select taxes page when NoSaUtr is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(Some(SAUTR("")))
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoSaUtr))
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Sa, DoYouHaveSAUTR.No, btaOrigin)
 
@@ -74,7 +74,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect to knownfacts page when no Record is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(Some(SAUTR("1234567800")))
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Sa, DoYouHaveSAUTR.Yes, btaOrigin)
@@ -86,7 +86,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect to wrong credentials page when credId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(Some(SAUTR("1234567800")))
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(CredIdFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Sa, DoYouHaveSAUTR.Yes, btaOrigin)
@@ -98,7 +98,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect to group error page when groupId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(Some(SAUTR("1234567800")))
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(GroupIdFound))
 
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Sa, DoYouHaveSAUTR.Yes, btaOrigin)
@@ -112,7 +112,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
     "Category Partnership is Selected" must {
       "return redirect to wrong credential page when credId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(CredIdFound))
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Partnership, DoYouHaveSAUTR.Yes, btaOrigin)
 
@@ -123,7 +123,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect to group error page when groupId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(GroupIdFound))
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Partnership, DoYouHaveSAUTR.No, btaOrigin)
 
@@ -134,7 +134,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect Do you want to add a partner page when NoRecord is found and an Organisation" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(),  any()))
           .thenReturn(Future.successful(NoRecordFound))
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Partnership, DoYouHaveSAUTR.No, btaOrigin)
 
@@ -145,7 +145,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect setup a new account page when NoRecord is found and an Individual" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
         override implicit val request: ServiceInfoRequest[AnyContent] = test(Individual)
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Partnership, DoYouHaveSAUTR.No, btaOrigin)
@@ -159,7 +159,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
     "Category Trust is Selected" must {
       "return redirect to wrong credential page when credId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())( any(), any()))
           .thenReturn(Future.successful(CredIdFound))
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Trust, DoYouHaveSAUTR.Yes, btaOrigin)
 
@@ -170,7 +170,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect to group error page when groupId is found" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(GroupIdFound))
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Trust, DoYouHaveSAUTR.No, btaOrigin)
 
@@ -181,7 +181,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect Do you want to add a partner page when NoRecord is found and an Organisation" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Trust, DoYouHaveSAUTR.No, btaOrigin)
 
@@ -192,7 +192,7 @@ class SelectSaCategoryServiceSpec extends ControllerSpecBase with MockitoSugar w
 
       "return redirect setup a new account page when NoRecord is found and an Individual" in new Setup {
         when(mockDataCacheConnector.getEntry[SAUTR](any(), any())(any())) thenReturn Future.successful(None)
-        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any(), any()))
+        when(mockKnownFactsService.enrolmentCheck(any(), any(), any(), any(), any())(any(), any()))
           .thenReturn(Future.successful(NoRecordFound))
         override implicit val request: ServiceInfoRequest[AnyContent] = test(Individual)
         val result: Future[Result] = testService.saCategoryResult(SelectSACategory.Trust, DoYouHaveSAUTR.No, btaOrigin)

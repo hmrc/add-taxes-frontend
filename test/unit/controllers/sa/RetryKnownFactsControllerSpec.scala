@@ -27,7 +27,7 @@ import views.html.sa.retryKnownFacts
 class RetryKnownFactsControllerSpec extends ControllerSpecBase with MockitoSugar {
 
   val view: retryKnownFacts = injector.instanceOf[retryKnownFacts]
-  val mockDataCacheConnector = mock[DataCacheConnector]
+  val mockDataCacheConnector: DataCacheConnector = mock[DataCacheConnector]
   val btaOrigin: String = "bta-sa"
   val ninoExists: Boolean = true
 

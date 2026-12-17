@@ -104,7 +104,7 @@ class DoYouNeedToStopMGDControllerControllerSpec extends ControllerSpecBase {
       val result = controller(desiredRoute = Left("")).onSubmit()(postRequest)
 
       status(result) mustBe INTERNAL_SERVER_ERROR
-      contentAsString(result) must include("Sorry, we’re experiencing technical difficulties")
+      contentAsString(result) must include("Sorry, there is a problem with the service")
     }
   }
 }

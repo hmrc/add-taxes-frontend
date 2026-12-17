@@ -19,7 +19,7 @@ package views.employer.cis.ukbased.subcontractor
 import forms.employer.cis.uk.subcontractor.DoYouWantToBePaidNetOrGrossFormProvider
 import models.employer.cis.uk.subcontractor.DoYouWantToBePaidNetOrGross
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.cis.ukbased.subcontractor.doYouWantToBePaidNetOrGross
 

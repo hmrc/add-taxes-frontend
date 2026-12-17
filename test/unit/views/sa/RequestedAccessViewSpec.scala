@@ -1,5 +1,6 @@
 package views.sa
 
+import org.jsoup.nodes.Document
 import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.sa.requestedAccess
@@ -10,10 +11,10 @@ class RequestedAccessViewSpec extends ViewBehaviours {
 
   val btaOrigin: String = "bta-sa"
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new requestedAccess(mainTemplate)(frontendAppConfig, origin)(serviceInfoContent)(fakeRequest, messages)
 
-  val doc = asDocument(createView(btaOrigin))
+  val doc: Document = asDocument(createView(btaOrigin))
 
   "requestedAccess view" when {
     "given an origin of bta-sa" must {

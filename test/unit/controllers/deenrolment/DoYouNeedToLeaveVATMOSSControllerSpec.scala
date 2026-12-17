@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -105,7 +105,7 @@ class DoYouNeedToLeaveVATMOSSControllerSpec extends ControllerSpecBase {
       val result = controller(desiredRoute = Left("")).onSubmit()(postRequest)
 
       status(result) mustBe INTERNAL_SERVER_ERROR
-      contentAsString(result) must include("Sorry, we’re experiencing technical difficulties")
+      contentAsString(result) must include("Sorry, there is a problem with the service")
     }
   }
 }

@@ -19,7 +19,7 @@ package views.employer.cis.ukbased
 import forms.employer.cis.uk.AreYouContractorOrSubcontractorFormProvider
 import models.employer.cis.uk.AreYouContractorOrSubcontractor
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.cis.ukbased.areYouContractorOrSubcontractor
 

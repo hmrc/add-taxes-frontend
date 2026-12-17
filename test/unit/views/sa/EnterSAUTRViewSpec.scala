@@ -31,7 +31,7 @@ class EnterSAUTRViewSpec extends ViewBehaviours {
 
   val btaOrigin: String = "bta-sa"
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new enterSAUTR(formWithCSRF, mainTemplate)(frontendAppConfig, form, origin)(serviceInfoContent)(fakeRequest, messages)
 
   def createViewUsingForm: (Form[SAUTR], String) => HtmlFormat.Appendable = (form: Form[SAUTR], origin: String) =>

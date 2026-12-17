@@ -9,7 +9,7 @@ class SignInDifferentViewSpec extends ViewBehaviours {
   val btaOrigin: String = "bta-sa"
 
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new signInDifferent(mainTemplate)(frontendAppConfig, origin)(serviceInfoContent)(fakeRequest, messages)
 
 

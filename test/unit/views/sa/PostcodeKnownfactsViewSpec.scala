@@ -16,7 +16,7 @@ class PostcodeKnownFactsViewSpec extends ViewBehaviours {
   val form = formProvider()
   val btaOrigin: String = "bta-sa"
 
-  def createView: (String) => HtmlFormat.Appendable = (origin: String) =>
+  def createView: String => HtmlFormat.Appendable = (origin: String) =>
     new postcodeKnownFacts(formWithCSRF, mainTemplate)(frontendAppConfig, form, origin)(serviceInfoContent)(fakeRequest, messages)
 
   def createViewUsingForm: (Form[KnownFactsPostcode], String) => HtmlFormat.Appendable = (form: Form[KnownFactsPostcode], origin: String) =>

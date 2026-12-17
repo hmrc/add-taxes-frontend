@@ -49,7 +49,7 @@
   scriptElem: Option[Html] = None,
   articleClass: Option[String] = None,
   navLinks: Seq[ListLinks] = Seq(),
-  activeTab: String = "home")(implicit request: Request[_], messages: Messages)
+  activeTab: String = "home")(implicit request: RequestHeader, messages: Messages)
 
 
 @head = {

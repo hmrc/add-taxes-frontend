@@ -19,7 +19,7 @@ package views.employer
 import forms.employer.WhatEmployerTaxDoYouWantToAddFormProvider
 import models.employer.WhatEmployerTaxDoYouWantToAdd
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.whatEmployerTaxDoYouWantToAdd
 

@@ -19,7 +19,7 @@ package views.employer.paye
 import forms.employer.paye.DoesBusinessHave1To9DirectorsFormProvider
 import models.employer.paye.DoesBusinessHave1To9Directors
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.employer.paye.doesBusinessHave1To9Directors
 

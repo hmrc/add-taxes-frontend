@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,6 +33,8 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import utils.{Enrolments, Enumerable, LoggingUtil, Navigator}
 import views.html.deenrolment.doYouNeedToLeaveVATMOSS
 
+import scala.concurrent.{ExecutionContext, Future}
+
 class DoYouNeedToLeaveVATMOSSController @Inject()(appConfig: FrontendAppConfig,
                                                   mcc: MessagesControllerComponents,
                                                   navigator: Navigator[Either[String, Call]],
@@ -40,7 +42,7 @@ class DoYouNeedToLeaveVATMOSSController @Inject()(appConfig: FrontendAppConfig,
                                                   serviceInfoData: ServiceInfoAction,
                                                   formProvider: DoYouNeedToLeaveVATMOSSFormProvider,
                                                   errorHandler: ErrorHandler,
-                                                  doYouNeedToLeaveVATMOSS: doYouNeedToLeaveVATMOSS)
+                                                  doYouNeedToLeaveVATMOSS: doYouNeedToLeaveVATMOSS)(implicit ec: ExecutionContext)
   extends FrontendController(mcc) with I18nSupport with Enumerable.Implicits with LoggingUtil{
 
   val form: Form[DoYouNeedToLeaveVATMOSS] = formProvider()
@@ -49,19 +51,18 @@ class DoYouNeedToLeaveVATMOSSController @Inject()(appConfig: FrontendAppConfig,
     Ok(doYouNeedToLeaveVATMOSS(appConfig, form)(Some(request.serviceInfoContent)))
   }
 
-  def onSubmit(): Action[AnyContent] = (authenticate andThen serviceInfoData) { implicit request =>
+  def onSubmit(): Action[AnyContent] = (authenticate andThen serviceInfoData).async { implicit request =>
     form.bindFromRequest()
       .fold(
-
-        formWithErrors => BadRequest(doYouNeedToLeaveVATMOSS(appConfig, formWithErrors)(Some(request.serviceInfoContent))),
+        formWithErrors => Future.successful(BadRequest(doYouNeedToLeaveVATMOSS(appConfig, formWithErrors)(Some(request.serviceInfoContent)))),
         value => {
           val nextPage = navigator.nextPage(DoYouNeedToLeaveVATMOSSId, (value, vatMossEnrolment))
 
           nextPage match {
-            case Right(c) => Redirect(c)
+            case Right(c) => Future.successful(Redirect(c))
             case Left(s) =>
               warnLog(s"cannot navigate to the next page: $s")
-              InternalServerError(errorHandler.internalServerErrorTemplate)
+              errorHandler.internalServerErrorTemplate.map(InternalServerError(_))
           }
         }
       )

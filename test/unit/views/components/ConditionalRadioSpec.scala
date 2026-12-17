@@ -19,7 +19,7 @@ class ConditionalRadioSpec extends SpecBase {
     val testRadios: Seq[RadioOption] =
       Seq(RadioOption("haveYouRegisteredPartnership.Yes", "Yes"), RadioOption("haveYouRegisteredPartnership.No", "No"))
 
-    val testForm = Form(
+    val testForm: Form[Boolean] = Form(
       "value" -> boolean
     )
 

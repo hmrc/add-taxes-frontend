@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,6 +17,7 @@
 package handlers
 
 import config.FrontendAppConfig
+
 import javax.inject.{Inject, Singleton}
 import play.api.http.HeaderNames.CACHE_CONTROL
 import play.api.i18n.{I18nSupport, MessagesApi}
@@ -26,22 +27,19 @@ import play.twirl.api.Html
 import uk.gov.hmrc.http.NotFoundException
 import uk.gov.hmrc.play.bootstrap.frontend.http.FrontendErrorHandler
 import views.html.error_template
-
-import scala.language.implicitConversions
+import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class ErrorHandler @Inject()(appConfig: FrontendAppConfig,
                              val messagesApi: MessagesApi,
-                             error_template: error_template) extends FrontendErrorHandler with I18nSupport {
+                             error_template: error_template)(implicit val ec: ExecutionContext) extends FrontendErrorHandler with I18nSupport {
 
-  implicit def rhToRequest(rh: RequestHeader): Request[_] = Request(rh, "")
-
-  override def standardErrorTemplate(pageTitle: String, heading: String, message: String)(implicit rh: Request[_]): Html = {
-    error_template(pageTitle, heading, message, appConfig)
+  override def standardErrorTemplate(pageTitle: String, heading: String, message: String)(implicit rh: RequestHeader): Future[Html] = {
+    Future.successful(error_template(pageTitle, heading, message, appConfig))
   }
 
-  override def resolveError(rh: RequestHeader, ex: Throwable): Result = ex match {
-    case _: NotFoundException => NotFound(notFoundTemplate(rh)).withHeaders(CACHE_CONTROL -> "no-cache")
+  override def resolveError(rh: RequestHeader, ex: Throwable): Future[Result] = ex match {
+    case _: NotFoundException => notFoundTemplate(Request(rh, "")).map(NotFound(_).withHeaders(CACHE_CONTROL -> "no-cache"))
     case _                    => super.resolveError(rh, ex)
   }
 }

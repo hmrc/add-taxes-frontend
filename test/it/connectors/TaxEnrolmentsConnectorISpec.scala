@@ -6,7 +6,6 @@ import org.scalatestplus.play.PlaySpec
 import play.api.mvc.AnyContent
 import play.api.test.FakeRequest
 import play.api.test.Helpers._
-import play.twirl.api.HtmlFormat
 import support.AddTaxesIntegrationTest
 import support.stubs.StubTaxEnrolmentsConnector
 import uk.gov.hmrc.auth.core.AffinityGroup.Individual

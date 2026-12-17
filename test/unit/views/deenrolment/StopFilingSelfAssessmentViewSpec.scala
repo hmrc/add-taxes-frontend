@@ -19,7 +19,7 @@ package views.deenrolment
 import forms.deenrolment.StopFilingSelfAssessmentFormProvider
 import models.deenrolment.StopFilingSelfAssessment
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.deenrolment.stopFilingSelfAssessment
 

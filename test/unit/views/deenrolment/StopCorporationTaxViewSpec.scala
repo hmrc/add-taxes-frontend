@@ -19,7 +19,7 @@ package views.deenrolment
 import forms.deenrolment.StopCorporationTaxFormProvider
 import models.deenrolment.StopCorporationTax
 import play.api.data.Form
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.HtmlFormat
 import views.behaviours.ViewBehaviours
 import views.html.deenrolment.stopCorporationTax
 

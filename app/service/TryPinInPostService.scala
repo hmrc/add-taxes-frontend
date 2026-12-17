@@ -59,22 +59,22 @@ class TryPinInPostService @Inject()(dataCacheConnector: DataCacheConnector,
           Future.successful(false)
         }
     }
-    enrolForSaBoolean.map {
+    enrolForSaBoolean.flatMap {
       case true =>
         infoLog(s"[TryPinInPostService][checkEnrol] successfully enrolled for SA pin in post" +
           s"\n enrolments ${request.request.enrolments.enrolments.map(_.key)} " +
           s"\n confidenceLevel ${request.request.confidenceLevel}"
         )
-        Redirect(controllers.sa.routes.RequestedAccessController.onPageLoad(origin))
+        Future.successful(Redirect(controllers.sa.routes.RequestedAccessController.onPageLoad(origin)))
       case false =>
         infoLog(s"[TryPinInPostService][checkEnrol] enrolForSaBoolean is false" +
           s"\n enrolments ${request.request.enrolments.enrolments.map(_.key)}" +
           s"\n confidenceLevel ${request.request.confidenceLevel}"
         )
         if (origin == "ssttp-sa") {
-          Redirect(Call("GET", appConfig.ssttpFailUrl))
+          Future.successful(Redirect(Call("GET", appConfig.ssttpFailUrl)))
         } else {
-          InternalServerError(errorHandler.internalServerErrorTemplate)
+          errorHandler.internalServerErrorTemplate.map(InternalServerError(_))
         }
 
     }

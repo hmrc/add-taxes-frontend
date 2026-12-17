@@ -55,7 +55,7 @@ class TryPinInPostControllerSpec extends ControllerSpecBase with MockitoSugar wi
 
     "redirect when valid sa utr is submitted and service returns unsuccessful enrolment" in {
       when(mockTryPinInPostService.checkEnrol(any())(any(), any(), any()))
-        .thenReturn(Future.successful(InternalServerError(errorHandler.internalServerErrorTemplate)))
+        .thenReturn(errorHandler.internalServerErrorTemplate.map(InternalServerError(_)))
 
       val postRequest = fakeRequest.withFormUrlEncodedBody(("value", "0123456789"))
 
