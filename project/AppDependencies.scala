@@ -13,7 +13,7 @@ private object AppDependencies {
     "uk.gov.hmrc"                   %% "bootstrap-frontend-play-30"     % bootstrapVersion,
     "uk.gov.hmrc.mongo"             %% "hmrc-mongo-play-30"             % hmrcMongoPlayVersion,
     "uk.gov.hmrc"                   %% "http-caching-client-play-30"    % "11.2.0",
-    "uk.gov.hmrc"                   %% "play-frontend-hmrc-play-30"     % "13.17.0",
+    "uk.gov.hmrc"                   %% "play-frontend-hmrc-play-30"     % "13.19.0",
     "com.fasterxml.jackson.module"  %% "jackson-module-scala"           % "2.22.4",
     "uk.gov.hmrc"                   %% "play-conditional-form-mapping-play-30" % "3.5.0"
   )
