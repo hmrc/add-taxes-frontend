@@ -6,7 +6,6 @@ private object AppDependencies {
   import play.sbt.PlayImport.*
   
   private val bootstrapVersion = "10.10.0"
-  private lazy val logbackVersion  = "1.6.8"
   private val hmrcMongoPlayVersion = "2.15.0"
 
   val compile: Seq[ModuleID] = Seq(
@@ -38,14 +37,13 @@ private object AppDependencies {
   //CVE-2026-9828
   // Remove once Play/Bootstrap includes patched Logback dependencies.
   val overrides: Seq[ModuleID] = Seq(
-    "ch.qos.logback" % "logback-classic" % logbackVersion,
-    "ch.qos.logback" % "logback-core"    % logbackVersion,
-    "com.rabbitmq"   % "amqp-client"     % "5.38.0"   // CVE-2026-106122/CVE-2026-106121/XRAY-1167491
+    "com.rabbitmq"        % "amqp-client"   % "5.38.0", // CVE-2026-106122/CVE-2026-106121/XRAY-1167491
+    "org.apache.commons"  % "commons-lang3" % "3.22.0" // CVE-2025-48924
   )
 
   object Test extends TestDependencies("test")
 
   object ItTest extends TestDependencies("it")
 
-  def apply(): Seq[ModuleID] = compile ++ Test.test ++ ItTest.test
+  def apply(): Seq[ModuleID] = compile ++ Test.test ++ ItTest.test ++ overrides
 }
