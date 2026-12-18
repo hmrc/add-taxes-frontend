@@ -44,6 +44,9 @@ lazy val microservice = Project(appName, file("."))
   .settings(
     scalaVersion := "2.13.18",
     libraryDependencies ++= AppDependencies(),
+    excludeDependencies ++= Seq(
+      ExclusionRule("io.jsonwebtoken", "jjwt-impl")
+    ),
     retrieveManaged          := true,
     PlayKeys.playDefaultPort := 9730,
     isPublicArtefact         := true
