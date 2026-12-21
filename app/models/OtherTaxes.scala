@@ -29,7 +29,6 @@ object OtherTaxes {
   case object AutomaticExchangeOfInformation extends WithName("automaticExchangeOfInformation") with OtherTaxes
   case object Charities extends WithName("charities") with OtherTaxes
   case object ChildTrustFund extends WithName("childTrustFund") with OtherTaxes
-  case object CCL extends WithName("climateChangeLevy") with OtherTaxes
   case object ECL extends WithName("economicCrimeLevy") with OtherTaxes
   case object FulfilmentHouseDueDiligenceSchemeIntegration
       extends WithName("fulfilmentHouseDueDiligenceSchemeIntegration")
@@ -51,7 +50,6 @@ object OtherTaxes {
     AutomaticExchangeOfInformation,
     Charities,
     ChildTrustFund,
-    CCL,
     ECL,
     FulfilmentHouseDueDiligenceSchemeIntegration,
     GamblingAndGaming,

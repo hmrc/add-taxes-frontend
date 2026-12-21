@@ -16,7 +16,7 @@
 
 package controllers
 
-import config.featureToggles.FeatureSwitch.{CclSwitch, SaoSwitch, SttSwitch}
+import config.featureToggles.FeatureSwitch.{SaoSwitch, SttSwitch}
 import controllers.actions._
 import forms.OtherTaxesFormProvider
 import models.OtherTaxes
@@ -67,7 +67,6 @@ class OtherTaxesControllerSpec extends ControllerSpecBase with BeforeAndAfterEac
     RadioOption("otherTaxes", "automaticExchangeOfInformation"),
     RadioOption("otherTaxes", "charities"),
     RadioOption("otherTaxes", "childTrustFund"),
-    RadioOption("otherTaxes", "climateChangeLevy"),
     RadioOption("otherTaxes", "economicCrimeLevy"),
     RadioOption("otherTaxes", "fulfilmentHouseDueDiligenceSchemeIntegration"),
     RadioOption("otherTaxes", "gamblingAndGaming"),
@@ -116,7 +115,6 @@ class OtherTaxesControllerSpec extends ControllerSpecBase with BeforeAndAfterEac
       ("AutomaticExchangeOfInformation", "HMRC-FATCA-ORG", "automaticExchangeOfInformation"),
       ("Charities", "HMRC-CHAR-ORG", "charities"),
       ("ChildTrustFund", "IR-CTF", "childTrustFund"),
-      ("CCL", "HMRC-CCL-ORG", "climateChangeLevy"),
       ("ECL", "HMRC-ECL-ORG", "economicCrimeLevy"),
       ("FulfilmentHouseDueDiligenceSchemeIntegration", "EtmpRegistrationNumber", "fulfilmentHouseDueDiligenceSchemeIntegration"),
       ("Pillar2", "HMRC-PILLAR2-ORG", "pillar2"),
@@ -164,17 +162,6 @@ class OtherTaxesControllerSpec extends ControllerSpecBase with BeforeAndAfterEac
         val result  = controller().getOptions(request)
 
         result.contains(RadioOption("otherTaxes", "securityTransferTax")) mustBe false
-      }
-    }
-
-    "do NOT show the climateChangeLevy radio option" when {
-      "the CclSwitch feature is turned OFF" in {
-        disable(CclSwitch)
-        val request = requestWithEnrolments(keys = "")
-        val result  = controller().getOptions(request)
-
-        result.contains(RadioOption("otherTaxes", "climateChangeLevy")) mustBe false
-        enable(CclSwitch)
       }
     }
 
@@ -268,7 +255,6 @@ class OtherTaxesControllerSpec extends ControllerSpecBase with BeforeAndAfterEac
         result.contains(PODS.toRadioOption) mustBe false
       }
     }
-
   }
 
   "onPageLoad" must {
