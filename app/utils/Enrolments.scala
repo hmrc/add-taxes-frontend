@@ -16,7 +16,7 @@
 
 package utils
 
-import config.featureToggles.FeatureSwitch.{CclSwitch, ECLSwitch, FeatureSwitch, Pillar2Switch, SaoSwitch, SttSwitch, VapingDutySwitch}
+import config.featureToggles.FeatureSwitch.{ECLSwitch, FeatureSwitch, Pillar2Switch, SaoSwitch, SttSwitch, VapingDutySwitch}
 import models.OtherTaxes
 import models.OtherTaxes.FulfilmentHouseDueDiligenceSchemeIntegration
 import uk.gov.hmrc.auth.core
@@ -129,11 +129,6 @@ object Enrolments {
     override val featureSwitch: Option[FeatureSwitch] = None
   }
 
-  case object CCL extends WithName("HMRC-CCL-ORG") with OtherTaxEnrolment {
-    override val toOtherTaxRadioOption: RadioOption   = OtherTaxes.CCL.toRadioOption
-    override val featureSwitch: Option[FeatureSwitch] = Some(CclSwitch)
-  }
-
   case object ECL extends WithName("HMRC-ECL-ORG") with OtherTaxEnrolment {
     override val toOtherTaxRadioOption: RadioOption   = OtherTaxes.ECL.toRadioOption
     override val featureSwitch: Option[FeatureSwitch] = Some(ECLSwitch)
@@ -237,8 +232,7 @@ object Enrolments {
     ATaR,
     VPD,
     DSAO,
-    STT,
-    CCL
+    STT
   )
 
 }

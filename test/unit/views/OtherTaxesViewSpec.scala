@@ -63,8 +63,7 @@ class OtherTaxesViewSpec extends ViewBehaviours {
           "Oil and fuel",
           "Fulfilment House Due Diligence Scheme",
           "Manage and register pension schemes",
-          "Vaping Products Duty",
-          "Climate Change Levy"
+          "Vaping Products Duty"
         )
 
         val listOfElements =
