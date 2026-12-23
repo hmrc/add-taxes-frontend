@@ -33,7 +33,7 @@ object FeatureSwitch {
     VapingDutySwitch,
     SaoSwitch,
     SttSwitch,
-    CclSwitch
+    climateChangeLevySwitch
   )
 
   def apply(str: String): FeatureSwitch =
@@ -120,8 +120,8 @@ object FeatureSwitch {
     override val displayText: String = "Security Transfer Tax option enabled"
   }
 
-  case object CclSwitch extends FeatureSwitch {
-    override val name: String        = s"$prefix.cclSwitch"
+  case object climateChangeLevySwitch extends FeatureSwitch {
+    override val name: String        = s"$prefix.climateChangeLevySwitch"
     override val displayText: String = "Climate Change Levy option enabled"
   }
 

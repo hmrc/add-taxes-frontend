@@ -16,7 +16,7 @@
 
 package controllers
 
-import config.featureToggles.FeatureSwitch.{CclSwitch, SaoSwitch, SttSwitch}
+import config.featureToggles.FeatureSwitch.{climateChangeLevySwitch, SaoSwitch, SttSwitch}
 import controllers.actions._
 import forms.OtherTaxesFormProvider
 import models.OtherTaxes
@@ -168,13 +168,13 @@ class OtherTaxesControllerSpec extends ControllerSpecBase with BeforeAndAfterEac
     }
 
     "do NOT show the climateChangeLevy radio option" when {
-      "the CclSwitch feature is turned OFF" in {
-        disable(CclSwitch)
+      "the climateChangeLevySwitch feature is turned OFF" in {
+        disable(climateChangeLevySwitch)
         val request = requestWithEnrolments(keys = "")
         val result  = controller().getOptions(request)
 
         result.contains(RadioOption("otherTaxes", "climateChangeLevy")) mustBe false
-        enable(CclSwitch)
+        enable(climateChangeLevySwitch)
       }
     }
 
