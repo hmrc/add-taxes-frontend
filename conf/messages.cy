@@ -135,6 +135,7 @@ otherTaxes.alcoholAndTobacco = Alcohol a thybaco
 otherTaxes.automaticExchangeOfInformation = Cyfnewid Gwybodaeth yn Awtomatig (AEOI)
 otherTaxes.charities = Elusennau - ar gyfer ceisiadau am ad-daliadau Rhodd Cymorth
 otherTaxes.gamblingAndGaming = Betio a hapchwarae
+otherTaxes.climateChangeLevy = Ardoll Newid yn yr Hinsawdd (CCL)
 otherTaxes.economicCrimeLevy = Ardoll Troseddau Economaidd (ECL)
 otherTaxes.childTrustFund = Cronfa Ymddiriedolaeth Plant i ddarparwyr
 otherTaxes.housingAndLand = Tai a thir
