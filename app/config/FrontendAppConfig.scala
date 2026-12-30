@@ -57,6 +57,7 @@ class FrontendAppConfig @Inject() (val config: ServicesConfig, val conf: Configu
   lazy val pods: String             = podsHost + config.getString("urls.manage-pensions-frontend.schemesOverview")
 
   lazy val vapingDutyHandOff: String = addTaxesEnvHost + config.getString("urls.vaping-duty.handoff")
+  lazy val cclHandOff: String = getBusinessAccountUrl("ccl-handoff")
 
   lazy val analyticsToken: String         = config.getString(s"google-analytics.token")
   lazy val analyticsHost: String          = config.getString(s"google-analytics.host")

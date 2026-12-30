@@ -50,6 +50,7 @@ trait OtherTaxesNextPage {
           case OtherTaxes.OilAndFuel                                   => oilRoutes.SelectAnOilServiceController.onPageLoad()
           case OtherTaxes.PPT                                          => pptRoutes.DoYouHaveAPPTRefController.onPageLoad()
           // Handoffs
+          case OtherTaxes.CCL                                          => Call("GET", appConfig.cclHandOff)
           case OtherTaxes.ECL                                          => Call("GET", appConfig.eclHandOff)
           case OtherTaxes.FulfilmentHouseDueDiligenceSchemeIntegration => Call("GET", appConfig.fulfilmentHouse)
           case OtherTaxes.PLRID                                        => Call("GET", appConfig.pillar2Url)
